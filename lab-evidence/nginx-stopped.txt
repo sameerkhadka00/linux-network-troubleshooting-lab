@@ -1,0 +1,16 @@
+○ nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
+     Active: inactive (dead) since Fri 2026-12-11 10:16:37 UTC; 39s ago
+   Duration: 50.049s
+       Docs: man:nginx(8)
+    Process: 774 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
+    Process: 779 ExecStart=/usr/sbin/nginx -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
+    Process: 944 ExecStop=/sbin/start-stop-daemon --quiet --stop --retry QUIT/5 --pidfile /run/nginx.pid (code=exited, status=0/SUCCESS)
+   Main PID: 784 (code=exited, status=0/SUCCESS)
+        CPU: 14ms
+
+Dec 11 10:15:47 lab-server systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+Dec 11 10:15:47 lab-server systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
+Dec 11 10:16:37 lab-server systemd[1]: Stopping nginx.service - A high performance web server and a reverse proxy server...
+Dec 11 10:16:37 lab-server systemd[1]: nginx.service: Deactivated successfully.
+Dec 11 10:16:37 lab-server systemd[1]: Stopped nginx.service - A high performance web server and a reverse proxy server.

@@ -52,10 +52,10 @@ Server-side diagnostic commands for this exercise:
 
 ```bash
 systemctl status nginx --no-pager
-sudo journalctl -u nginx -n 20 --no-pager
+sudo journalctl -u nginx -n 30 --no-pager
 ```
 
-The server status and journal output have not been retained in this repository.
+The outage was repeated to retain server-side evidence. [Stopped-service status](lab-evidence/nginx-stopped.txt) shows `inactive (dead)`. The [service journal](lab-evidence/nginx-journal.txt) records a successful deactivation and stop at 10:16:37 UTC on December 11, 2026, consistent with the deliberate stop rather than a crash.
 
 **Root cause:** Nginx was intentionally stopped for the exercise.
 
@@ -65,7 +65,7 @@ The server status and journal output have not been retained in this repository.
 sudo systemctl start nginx
 ```
 
-**Verification:** The client HTTP request returned the lab page again. See [recovery output](lab-evidence/incident1-recovery.txt).
+**Verification:** The client HTTP request returned the lab page again. See [recovery output](lab-evidence/incident1-recovery.txt). During the later evidence-capture repeat, [restored-service status](lab-evidence/nginx-restored.txt) confirmed `active (running)` following a successful start at 10:18:20 UTC.
 
 ## Incident 2: Incorrect DNS configuration
 
@@ -117,6 +117,6 @@ resolvectl query example.com
 ## Evidence coverage
 
 - Both simulated incidents have observed failures and successful recoveries. The DNS failure and both recovery outputs are retained as text files.
-- The Nginx failure was observed in the client screenshot during the exercise. Server-side status and journal output were not retained; capturing them in a future repeat would strengthen the diagnostic record.
+- The Nginx failure was observed in the client screenshot during the original exercise. A later repeat added stopped-service status, journal entries, and restored-service status as linked text files.
 
 Ubuntu installation media is excluded from version control. This repository contains documentation and lab evidence only.
