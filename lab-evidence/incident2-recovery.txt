@@ -1,8 +1,8 @@
-example.com: 2606:4700:10::6814:179a                        -- link: enp0s1
-             2606:4700:10::ac42:93f3                        -- link: enp0s1
+example.com: 2606:4700:10::ac42:93f3                        -- link: enp0s1
+             2606:4700:10::6814:179a                        -- link: enp0s1
              104.20.23.154                                  -- link: enp0s1
              172.66.147.243                                 -- link: enp0s1
 
--- Information acquired via protocol DNS in 31.2ms.
+-- Information acquired via protocol DNS in 29.8ms.
 -- Data is authenticated: no; Data was acquired via local or encrypted transport: no
 -- Data from: network

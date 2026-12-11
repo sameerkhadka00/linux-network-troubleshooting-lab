@@ -69,7 +69,7 @@ sudo systemctl start nginx
 
 ## Incident 2: Incorrect DNS configuration
 
-**Exercise objective:** Demonstrate a failed name lookup while the web page remains reachable by IP, then restore DNS.
+**Symptom:** The client's lookup for example.com timed out while the Nginx page remained reachable by IP.
 
 **Initial observation:** Pointing the client's DNS at `192.0.2.53` did not cause a failure. Even `dig @192.0.2.53 example.com +time=2 +tries=1` returned answers. Forwarding or interception is a possible explanation; its source was not established.
 
@@ -91,9 +91,11 @@ echo $?
 curl --max-time 5 http://192.168.64.2
 ```
 
-Expected behavior is a failed lookup or timeout (exit code 124 for timeout), while HTTP by IP succeeds. **The failure output and exit code were not captured in the supplied evidence, so this part remains unverified.**
+**Observed output:** The lookup reached the 10-second limit and returned exit code `124`. The HTTP request returned `Samir's Linux troubleshooting lab`. See [DNS failure and HTTP evidence](lab-evidence/incident2-failure.txt).
 
-**Intended root cause:** An incorrect DNS endpoint for example.com. This is the injected configuration, not a confirmed diagnosis of an observed failure.
+The raw evidence also retains an unsuccessful curl invocation using `-s5`, followed by successful requests after correcting that typo. The option error was separate from the DNS fault.
+
+**Root cause:** The client was deliberately configured to send example.com DNS queries to the incorrect endpoint `192.0.2.53:59999`. Name resolution timed out; direct HTTP access by IP continued working because that request did not require DNS.
 
 **Fix:** Clear the temporary interface overrides and cached answers:
 
@@ -103,7 +105,7 @@ sudo resolvectl flush-caches
 resolvectl query example.com
 ```
 
-**Verification:** The recovery lookup returned IPv4 and IPv6 addresses from the network. See [DNS recovery output](lab-evidence/incident2-recovery.txt). A later screenshot also confirmed successful resolution after explicitly flushing the cache.
+**Verification:** After reverting the interface overrides and flushing the cache, the lookup returned IPv4 and IPv6 addresses from the network in 29.8 ms. See [DNS recovery output](lab-evidence/incident2-recovery.txt).
 
 ## Additional troubleshooting observations
 
@@ -112,9 +114,9 @@ resolvectl query example.com
 - Nginx commands belong on lab-server. An absent Nginx unit on lab-client is expected.
 - SSH on lab-client had to be installed and started before evidence could be copied to the Mac using scp.
 
-## Evidence remaining
+## Evidence coverage
 
-- Capture the revised DNS failure, its exit code, and successful HTTP-by-IP request in the same test window; restore DNS afterward.
-- Retain Nginx status and journal output from a repeated service-outage exercise if a complete server-side diagnostic record is desired.
+- Both simulated incidents have observed failures and successful recoveries. The DNS failure and both recovery outputs are retained as text files.
+- The Nginx failure was observed in the client screenshot during the exercise. Server-side status and journal output were not retained; capturing them in a future repeat would strengthen the diagnostic record.
 
 Ubuntu installation media is excluded from version control. This repository contains documentation and lab evidence only.
